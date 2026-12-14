@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "非周期序列、无限支撑序列和双向常值序列都在域内。",
+      "clause": "binary-sequence-space",
+      "conclusion": "Lean 的 V 与原文的双向全二元序列空间同一。",
+      "definitions": "ZMod 2 是模二剩余类环，因二为素数而是二元域。函数加法逐坐标进行，系数作用也由模二乘法逐坐标给出。",
+      "dependencies": "Mathlib 的整数、ZMod 2 与函数空间逐点运算。",
+      "hypotheses": "坐标取遍整数。每个 x 给出每一坐标的一个比特。",
+      "nonvacuity": "零序列、全一序列和仅在原点为一的序列都是 V 中不同的成员。",
+      "quantifiers": "先固定序列空间 V。每个输入及输出都在所有从整数到二元域的函数中取值。",
+      "scope_and_credit": "冻结 README 第 20 行首句与 Target 第 4 行逐字命中。原始序列空间见 Kriepke 第 6 页的符号说明。https://arxiv.org/pdf/2611.41513v1#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "索引包含零。定义 3.15 量化一般族，允许成员重合。景观递推在定义 3.11 专门令 γ₀ = id，冻结的一般族量化允许这一选择。",
+      "clause": "existential-family",
+      "conclusion": "同一族负责全部系数与输入，外层存在量词位于所有这些全称条件之前。",
+      "definitions": "用 ℕ → V → V 表示原问中的编号函数族。",
+      "dependencies": "自然数索引、同一 V 上的自映射与命题合取。",
+      "hypotheses": "见证族的局部性、移位不变性、非线性要求与复合律分别由后面的合取项给出。",
+      "nonvacuity": "对每个编号取恒等映射就给出一个族，并满足复合律。取零号为恒等、正编号取下文的 C 则还给出非线性见证。",
+      "quantifiers": "外层存在量词取一个 γ，所有合取项都在其作用域内。每个自然数 j 对应 γ j : V → V。",
+      "scope_and_credit": "冻结 README 第 5 行开头与 Target 第 5 行逐字命中。一般族的量化见定义 3.15，第 26 页开放问题 3.16 继承该定义。https://arxiv.org/pdf/2611.41513v1#page=25 https://arxiv.org/pdf/2611.41513v1#page=26",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "负坐标和 t = 0 都受同一公式约束。",
+      "clause": "shift-commutation",
+      "conclusion": "条件等价于 γⱼ∘S = S∘γⱼ。由于 S 可逆，等式也蕴含与 S 的任意整数次幂交换。",
+      "definitions": "fun i => x (i + 1) 是 Sx。左边为 γⱼ(Sx) 在 t 处的值，右边为 S(γⱼ(x)) 在 t 处的值。",
+      "dependencies": "整数加一、函数外延和双向左移可逆性。",
+      "hypotheses": "S 是双向序列上的左移，逆为坐标减一。函数外延允许先将逐坐标等式合成向量等式。",
+      "nonvacuity": "恒等映射与左移交换。取由同一局部规则在每个坐标定义的 C，平移窗口即验证 C 同样与左移交换。",
+      "quantifiers": "每个自然数 j、每个输入 x 和每个整数坐标 t 都满足等式。",
+      "scope_and_credit": "冻结 README 第 20 行中间两句与 Target 第 6 至 7 行逐字命中，对应定义 2.1 和 2.2。https://arxiv.org/pdf/2611.41513v1#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "闭区间含两端，可为单点，也可取 k 或 m 为零。很少的依赖坐标可包含在一个较大的区间内。",
+      "clause": "local-window",
+      "conclusion": "Lean 条件等价于式（4）的局部规则。移位交换再把坐标零的规则移到其他任意坐标。",
+      "definitions": "先将 k,m 转成整数，再取闭区间 [−k,m]。窗内一致蕴含坐标零输出相同，这正是输出通过窗口限制映射分解的条件。",
+      "dependencies": "整数比较、自然数转整数、窗口扩张和移位交换。",
+      "hypotheses": "每个有限二元窗可以用窗外填零扩张为整个序列。由一致性蕴含可用任何这样的扩张定义窗函数，且输出与扩张的选择无关。窗函数反向直接给出一致性蕴含。",
+      "nonvacuity": "恒等映射用窗 [0,0]，C 用窗 [−1,1]。",
+      "quantifiers": "先任取 j，再选 k,m ∈ ℕ，继而对所有序列 x,y 检验区间内的每一个整数 t。半径的选择固定于该 j。",
+      "scope_and_credit": "冻结 README 第 20 行末句与 Target 第 8 至 10 行逐字命中。第 2.1 节式（4）明确使用该有限窗。https://arxiv.org/pdf/2611.41513v1#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "选 j=0 在语法上也允许。对满足全部条件的族，取零输入向量作其中一个加数或取 x=y 都无法见证不可加。",
+      "clause": "nonlinear-member",
+      "conclusion": "只需一名非线性成员。全系数恒等式另行推出每个成员保持零，因此非零常量映射或有非零常数项的仿射映射无法因此提供完整见证。",
+      "definitions": "若 f 可加，由 f(0)=f(0)+f(0) 得 f(0)=0，随后分别检查标量零和一便得齐次性。反过来线性映射可加，因此不线性等价于存在反例的不可加性。",
+      "dependencies": "点态加法、二元域标量、加法消去律及函数外延。",
+      "hypotheses": "这里的向量空间在二元域上。函数不等可以用一个输出坐标的值不同来见证。",
+      "nonvacuity": "令 x 只在 0 处为一，y 只在 1 处为一。C(x)₀=1，C(y)₀=0，而两个一相邻，所以 C(x+y)₀=0。这给出明确的不可加见证。",
+      "quantifiers": "存在一个 j 以及两个输入 x,y，使两条输出序列不相等。",
+      "scope_and_credit": "冻结 README 第 22 行与 Target 第 11 行逐字命中。非线性要求来自开放问题 3.16，孤立位例子来自同篇论文的前次审计。https://arxiv.org/pdf/2611.41513v1#page=26",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j=0 时每项索引为 i。s=0 时 Fin 1 正好有一项。末项系数允许为零，故无需另选多项式次数。",
+      "clause": "polynomial-composition",
+      "conclusion": "所有 t 上的等式合成原文的向量等式，所有 x 上再合成为映射恒等式。每一项的索引与原文同为 i+j。",
+      "definitions": "在每个输入坐标 u 构成 Σᵢ αᵢγᵢ(x)ᵤ，再把整条序列输入 γⱼ 并读出坐标 t。右边在同一坐标求 Σᵢ αᵢγᵢ₊ⱼ(x)ₜ。i.val 取 Fin 索引的自然数值。",
+      "dependencies": "Finset.univ.sum、二元域运算、自然数加法、逐坐标定义和函数外延。",
+      "hypotheses": "公式中是映射的逐点线性组合和复合。Lean 给 γⱼ 的实参是由 λu 组装的完整序列，适用于任意非线性 γⱼ。",
+      "nonvacuity": "取 γᵢ=Sⁱ 时，S 的线性和 Sʲ∘Sⁱ=Sⁱ⁺ʲ 给出整个恒等式。这组见证说明需要独立审查至少一名成员的非线性。",
+      "quantifiers": "j,s 独立取遍自然数，α 取遍 Fin (s + 1) → ZMod 2，x 取遍 V，t 取遍 ℤ。每个有限系数列有 s+1 项，索引从 0 到 s。",
+      "scope_and_credit": "冻结 README 第 5 至 10 行与 Target 第 12 至 14 行逐字命中。公式源自定义 3.15，常数项范围由问题 3.16 扩展。https://arxiv.org/pdf/2611.41513v1#page=25 https://arxiv.org/pdf/2611.41513v1#page=26",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "s=0 时 b=0。取其唯一系数为零强制 γⱼ(0)=0，取一得到 γⱼ∘γ₀=γⱼ。正编号系数取零或偶数个一时同样有 b=0。",
+      "clause": "both-constant-coefficients",
+      "conclusion": "C(0)=0，且 C²=C，因为 C 的输出中的一仍是孤立的。x+C(x) 恰删去原序列全部孤立的一，原有成串相邻的一完整保留，故 C(x+C(x))=0。四个 (a,b) 组合由这三条恒等式和 C(x)=C(x) 验证，覆盖全部 j、s 及 α。",
+      "definitions": "α₀=1 时左输入为 γ₀(x) 加正编号项，右边零号项为 γⱼ(x)。α₀=0 时两边的零号项消失。",
+      "dependencies": "Fin (s+1) 的零索引、二元域中零和一的穷尽性及正编号项的有限求和。",
+      "hypotheses": "设 γ₀=id，γᵢ=C 对 i≥1，记 a=α₀，b 是正编号系数之和。j=0 时两边都是 ax+bC(x)。j≥1 时左边是 C(ax+bC(x))，右边是 (a+b)C(x)。",
+      "nonvacuity": "两种 α₀ 都在任意 Fin (s+1) 上实际可取。上述 C 的局部窗、移位不变性和不可加见证给出满足完整冻结命题的一族。",
+      "quantifiers": "对每个 s ∈ ℕ，Fin (s + 1) 都含 0。全称量化的 α 可在该索引取零或取一，其余分量分别任取。同一 γ 同时承担两种情况。",
+      "scope_and_credit": "冻结 README 第 12 行与 Target 第 12 行的全称系数声明逐字命中。第 26 页“also for α₀ = 0”与第 25 页定义 3.15 同读。孤立位构造的中心在支撑内，按定义 3.14 属退化景观。https://arxiv.org/pdf/2611.41513v1#page=25 https://arxiv.org/pdf/2611.41513v1#page=26",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8dc9f6841e4d807294517d75e56a0778f0b8155c5558e8df09cbcd6d74176af5",
+  "repository": "lean4human/L4H-20261214-162526-148A-NonlinearMapsWithFullPolynomialCompositionProperty",
+  "reviewer_operation": "site-review-0TGFQOe1LKx9SMkDPhhgTsuwsttGsAAcwBw0PZ3vi9o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定管理审查坐标为永久题号 L4H-20261214-162526-148A-NonlinearMapsWithFullPolynomialCompositionProperty、修订 1、源码提交 cc7d34b8fde70cf6b2e8d9a80e21b220ac02dc68。冻结 README 第 1、5 至 12、16、20 至 22 行的题名、题面、引文与假设逐字出现在出版请求及登记内容。中英文登记字段、四条参考文献以及 targetRegistration 的提问者、题型、定位和 priorCredit 与出版请求一致。冻结 Target 与业务目录中的 Target、出版请求和登记中的 Lean 文本逐字节一致，含尾随换行。SHA-256 为 a9067c2b1af51b0e20d1fe33c98b61742e2f24bcd01d738cc1ea510abc159816，与审查坐标一致。固定 PDF 的 SHA-256 为 d963bb065799a860edb0d4b09e45da94bf4d89d33a18e1b7016e660b56cdfeb4，与两个来源坐标一致。\n\n原 PDF 首页署名 Björn Kriepke，标注 arXiv:2611.41513v1，登记 references[0].origin 和 targetRegistration.authors 与之相符。原文第 26 页给出开放问题 3.16，其前一段说明线性映射的幂在常数项为零时也满足性质，并引用 Kriepke 与 Kyureghyan 的论文 [21] 注 2 说明式（15）在该情形下一般会失败。定义 3.15 对一般函数族写出常数项为一的原式。第 6 至 7 页给出双向序列、移位和有限窗。定理 3.19 经定义 3.17 使用定义 3.15，刻画非退化景观在常数项为一时的性质。原文第 28 页还记载预印本 [43] 独立证明定理 3.19 的全支撑右侧特例，并报告 [30] 有相关有限维结果。这些记载核实登记的提问与分类归功，也保留了相关工作的原文出处。https://arxiv.org/pdf/2611.41513v1#page=1 https://arxiv.org/pdf/2611.41513v1#page=6 https://arxiv.org/pdf/2611.41513v1#page=7 https://arxiv.org/pdf/2611.41513v1#page=25 https://arxiv.org/pdf/2611.41513v1#page=26 https://arxiv.org/pdf/2611.41513v1#page=27 https://arxiv.org/pdf/2611.41513v1#page=28\n\n按开放问题原句和定义 3.15 的一般函数族量词，冻结命题准确展开字面范围。第 25 页排除中心支撑的讨论与第 27 页定理 3.19 的前提针对景观分类。若把问题 3.16 狭义读作由非退化景观通过定义 3.11 生成的族，还需明确增加生成条件和中心不在支撑内的限制。先前同论文审计（来源 identity.json 的 resultRef，conclusion.independent_paper_questions 中的 3.16）已记录孤立位构造。本次复核给出其全系数的数学论证，并复核了五比特窗口与两个二元标量的 128 种情形。宽口径下冻结的存在命题在普通数学中有肯定见证。开放问题标签表示它在固定版本中的提问方式。所给业务实施件是 Target，指定材料中的该构造是一份文字解答。同论文有限循环维猜想 7.28 的已证记录属于另一题。https://arxiv.org/pdf/2611.41513v1#page=23 https://arxiv.org/pdf/2611.41513v1#page=25 https://arxiv.org/pdf/2611.41513v1#page=26 https://arxiv.org/pdf/2611.41513v1#page=27 https://arxiv.org/pdf/2611.41513v1#page=87\n\n格式对照用户指定的 Ateş 问题 7.3 证据及其固定的提交回执。实际请求有 revision、sourceRevision、targetDigest、proposal、audit 和 agentDisclosure。HTTP 200 回执后的固定管理回读为 submitted。披露回执给出 accepted 和请求摘要 405dded0adc81f81c1a797872f40687ef5bed97524be42d0b475f2a70ddb5584，与提交体和参考样例各去掉 agentDisclosure 后的规范 JSON 摘要一致。此件采用同一审阅字段结构，以固定 review-request-schema-0874.json 核对核心请求，以实际已接收的回执核对披露字段。每个 clause id 同其数学审计一一配对，README 摘引和 Lean 片段按 UTF-8 原文核对。",
+  "source_digest": "aaa30181ba2f0aec6fd0a8a9bf0a1bbb39b926227c4e681f27b5194de4727365",
+  "target_id": "proposition"
+}
