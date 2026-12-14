@@ -2,7 +2,6 @@ import Target
 
 open scoped BigOperators
 
-namespace IsolatedOnes
 
 private abbrev Sequence := ℤ → ZMod 2
 
@@ -99,7 +98,7 @@ private theorem family_polynomial (j s : ℕ) (α : Fin (s + 1) → ZMod 2)
         isolate_combination (α 0) (∑ i : Fin s, α i.succ) x t
       _ = _ := output.symm
 
-theorem solution : wishpool_target_prop := by
+theorem wishpool_solution : wishpool_target_prop := by
   refine ⟨family, ?_, ?_, ⟨1, pulse 0, pulse 1, isolate_not_additive⟩, family_polynomial⟩
   · intro j x t
     cases j with
@@ -114,7 +113,3 @@ theorem solution : wishpool_target_prop := by
       change cell (x (-1)) (x 0) (x 1) = cell (y (-1)) (y 0) (y 1)
       rw [h (-1) (by omega) (by omega), h 0 (by omega) (by omega),
         h 1 (by omega) (by omega)]
-
-end IsolatedOnes
-
-theorem wishpool_solution : wishpool_target_prop := IsolatedOnes.solution
