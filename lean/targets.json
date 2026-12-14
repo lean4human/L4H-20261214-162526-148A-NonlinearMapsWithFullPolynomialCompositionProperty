@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-162526-148A-NonlinearMapsWithFullPolynomialCompositionProperty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a9067c2b1af51b0e20d1fe33c98b61742e2f24bcd01d738cc1ea510abc159816",
+      "source": {
+        "revision": "cc7d34b8fde70cf6b2e8d9a80e21b220ac02dc68",
+        "path": "README.md",
+        "sha256": "aaa30181ba2f0aec6fd0a8a9bf0a1bbb39b926227c4e681f27b5194de4727365",
+        "authors": [
+          "Björn Kriepke"
+        ],
+        "locator": "Open Problem Three dot Sixteen on page twenty-six.",
+        "prior_credit": "Björn Kriepke posed this question and characterized the property for nondegenerate landscapes with unit constant coefficient."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a family $(\\gamma_j)_{j\\ge 0}$ of local shift-invariant maps on $V$ with at least one nonlinear member such that, for every $j,s\\ge 0$, every $\\alpha_0,\\ldots,\\alpha_s\\in\\mathbb F_2$, and every $x\\in V$, the following identity holds?\n\n$$\n\\gamma_j\\!\\left(\\sum_{i=0}^{s}\\alpha_i\\gamma_i(x)\\right)\n  =\\sum_{i=0}^{s}\\alpha_i\\gamma_{i+j}(x).\n$$\n\nThe constant coefficient $\\alpha_0$ may be either $0$ or $1$.",
+          "title": "Nonlinear maps with the polynomial composition property for every constant coefficient",
+          "value": "The identity asks whether the composition law for a family with a nonlinear local map can accommodate both constant coefficients in its polynomial substitution."
+        },
+        "zh": {
+          "statement": "是否存在一族 $V$ 上的局部移位不变映射 $(\\gamma_j)_{j\\ge 0}$，其中至少有一个映射是非线性的，并且对所有 $j,s\\ge 0$、所有 $\\alpha_0,\\ldots,\\alpha_s\\in\\mathbb F_2$ 及所有 $x\\in V$，均有下列恒等式？\n\n$$\n\\gamma_j\\!\\left(\\sum_{i=0}^{s}\\alpha_i\\gamma_i(x)\\right)\n  =\\sum_{i=0}^{s}\\alpha_i\\gamma_{i+j}(x).\n$$\n\n常数项系数 $\\alpha_0$ 可以取 $0$ 或 $1$。",
+          "title": "对任意常数项系数满足多项式复合性质的非线性映射",
+          "value": "这道题考察含有非线性局部映射的函数族，其复合规律能否同时容纳多项式代入式中的两种常数项系数。"
+        }
+      }
+    }
+  }
 }
